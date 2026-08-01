@@ -436,6 +436,17 @@ html,body{
   width:150px;
   margin:26px auto 0;
 }
+.hero-video .tenor-gif-embed{
+  border-radius:8px;
+  overflow:hidden;
+  border:3px solid var(--white);
+  box-shadow:0 4px 10px -4px rgba(139,111,44,0.35);
+  line-height:0;
+}
+.hero-video .tenor-gif-embed iframe{
+  display:block;
+  border-radius:8px;
+}
 
 .sunflower-big{
   width:110px; height:110px;
@@ -539,10 +550,10 @@ footer{
     <span class="notebook-tag">psst, one sec</span>
     <h2>Before you continue...</h2>
     <p class="small-line">One tiny question.</p>
-    <p class="big-question">Will you be my<br>Bestfriend Forever? 🌻</p>
+    <p class="big-question">Ready for your<br>Friendship Day surprise? 🌻</p>
     <div class="btn-row">
       <button class="yes-btn" id="yesBtn">YES 💛</button>
-      <button class="no-btn" id="noBtn">NO WAY 🙈</button>
+      <button class="no-btn" id="noBtn">NOT YET 🙈</button>
     </div>
   </div>
 </section>
@@ -557,7 +568,7 @@ footer{
     <p class="sub">Thank you for becoming one of the brightest parts of my everyday life.</p>
     <div class="sticky-video hero-video">
       <div class="muaah">Muaah!! 💛</div>
-      <video src="muaah-clip.mp4" autoplay loop muted playsinline></video>
+      <div class="tenor-gif-embed" data-postid="5746601997879802422" data-share-method="host" data-aspect-ratio="1" data-width="100%"><a href="https://tenor.com/view/muah-cute-dog-white-meme-dog-gif-5746601997879802422">Muah Cute GIF</a></div>
     </div>
     <div class="scroll-hint">scroll down ↓</div>
   </div>
@@ -860,5 +871,6 @@ function initPage3(){
   sections.forEach(s=>obs.observe(s));
 }
 </script>
+<script type="text/javascript" async src="https://tenor.com/embed.js"></script>
 </body>
 </html>
