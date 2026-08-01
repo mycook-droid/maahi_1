@@ -448,6 +448,8 @@ html,body{
   border-radius:8px;
 }
 
+
+
 .sunflower-big{
   width:110px; height:110px;
   margin:0 auto 20px;
@@ -517,8 +519,8 @@ footer{
   <div id="p1-decor"></div>
   <div class="card">
     <div class="eyebrow">Friendship Day</div>
-    <h1>Friendship Day</h1>
-    <p class="quote">"Some people don't enter your life loudly.<br>They simply become one of your happiest chapters."</p>
+    <h1>Manyaaa!</h1>
+    <p class="quote">"Some people don't enter your life loudly.<br>They simply become one of your happiest chapters."<br>Like you bestieeee </p>
     <svg class="sunflower-icon" viewBox="0 0 100 100">
       <g>
         <circle cx="50" cy="50" r="14" fill="#8A5A2B"/>
@@ -543,6 +545,8 @@ footer{
   <div class="fold-half right"></div>
 </div>
 
+<div id="yt-audio-player" style="position:fixed;width:1px;height:1px;left:-9999px;top:-9999px;overflow:hidden;"></div>
+
 <!-- ============ PAGE 2 : THE QUESTION ============ -->
 <section class="screen" id="page2" style="display:none;">
   <div id="p2-decor"></div>
@@ -550,10 +554,10 @@ footer{
     <span class="notebook-tag">psst, one sec</span>
     <h2>Before you continue...</h2>
     <p class="small-line">One tiny question.</p>
-    <p class="big-question">Ready for your<br>Friendship Day surprise? 🌻</p>
+    <p class="big-question">Will you be My<br>Bestfirend Forever? 🌻</p>
     <div class="btn-row">
       <button class="yes-btn" id="yesBtn">YES 💛</button>
-      <button class="no-btn" id="noBtn">NOT YET 🙈</button>
+      <button class="no-btn" id="noBtn">NO WAY 🙈</button>
     </div>
   </div>
 </section>
@@ -674,6 +678,41 @@ And you'll still be the same little bundle of sunshine that you are today.</p>
 // ---------- utility ----------
 function rand(min,max){ return Math.random()*(max-min)+min; }
 
+// ---------- BACKGROUND MUSIC (hidden YouTube player) ----------
+let ytPlayer;
+let ytReady = false;
+let ytPendingPlay = false;
+const YT_VIDEO_ID = 's2TyVQGoCYo';
+
+function onYouTubeIframeAPIReady(){
+  ytPlayer = new YT.Player('yt-audio-player', {
+    height: '1',
+    width: '1',
+    videoId: YT_VIDEO_ID,
+    playerVars: {
+      autoplay: 0,
+      controls: 0,
+      loop: 1,
+      playlist: YT_VIDEO_ID,
+      playsinline: 1,
+      disablekb: 1,
+      modestbranding: 1
+    },
+    events: {
+      onReady: function(){
+        ytReady = true;
+        ytPlayer.setVolume(60);
+        if(ytPendingPlay){ ytPlayer.playVideo(); }
+      }
+    }
+  });
+}
+(function loadYouTubeAPI(){
+  const tag = document.createElement('script');
+  tag.src = 'https://www.youtube.com/iframe_api';
+  document.head.appendChild(tag);
+})();
+
 // ---------- PAGE 1 decor: clouds, petals, birds, particles ----------
 (function initPage1(){
   const decor = document.getElementById('p1-decor');
@@ -735,6 +774,7 @@ function rand(min,max){ return Math.random()*(max-min)+min; }
 
 // ---------- PAGE 1 -> PAGE 2 transition ----------
 document.getElementById('openBtn').addEventListener('click', function(){
+  if(ytReady){ ytPlayer.playVideo(); } else { ytPendingPlay = true; }
   const fold = document.getElementById('bookFold');
   fold.classList.add('active');
   setTimeout(()=>{
